@@ -1,0 +1,13 @@
+{
+  "name": "auction-platform",
+  "private": true,
+  "workspaces": [
+    "api",
+    "web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=api run start:dev",
+    "dev:web": "npm --workspace=web run dev"
+  }
+}

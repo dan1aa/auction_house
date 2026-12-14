@@ -1,0 +1,112 @@
+// use prisma-8
+
+enum Role {
+    USER
+    ADMIN
+}
+
+enum AuctionStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  ENDED
+  CANCELLED
+}
+
+model User {
+    id Int @id @default(autoincrement())
+    email String @unique
+    password_hash String
+    role Role @default(USER)
+    created_at DateTime @default(now())
+
+    selling_auctions Auction[] @relation("SellerAuctions")
+    won_auctions Auction[] @relation("WonAuctions")
+    bids Bid[]
+    watchlists Watchlist[]
+    notifications Notification[]
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String
+  slug String?
+  parent_id Int?
+
+  parent Category? @relation("CategoryTree", fields: [parent_id], references: [id])
+  children Category[] @relation("CategoryTree")
+  auctions Auction[]
+}
+
+model Auction {
+  id Int @id @default(autoincrement())
+  seller_id Int
+  category_id Int
+  title String
+  description String?
+  start_price Int
+  min_increment Int
+  current_price Int
+  status AuctionStatus
+  starts_at DateTime
+  ends_at DateTime?
+  winner_id Int?
+  deleted_at DateTime?
+
+
+
+  seller User @relation("SellerAuctions", fields: [seller_id], references: [id])
+  category Category @relation(fields: [category_id], references: [id])
+  winner User? @relation("WonAuctions", fields: [winner_id], references: [id])
+  bids Bid[]
+  images AuctionImages[]
+  watchlist Watchlist[]
+}
+
+model Bid {
+  id Int @id @default(autoincrement())
+  auction_id Int
+  bidder_id Int
+  amount Int
+  created_at DateTime @default(now())
+
+  @@unique([auction_id, amount])
+
+  auction Auction @relation(fields: [auction_id], references: [id])
+  bidder User @relation(fields: [bidder_id], references: [id])
+}
+
+model AuctionImages {
+  id Int @id @default(autoincrement())
+  auction_id Int
+  url String
+  position Int
+
+  auction Auction @relation(fields: [auction_id], references: [id], onDelete: Cascade)
+
+  @@unique([auction_id, position])
+}
+
+model Watchlist {
+  id Int @id @default(autoincrement())
+  user_id Int
+  auction_id Int
+  created_at DateTime @default(now())
+
+  @@unique([user_id, auction_id])
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  auction Auction @relation(fields: [auction_id], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id Int @id @default(autoincrement())
+  user_id Int
+  type String
+  payload Jsonb
+  read_at DateTime?
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+
+}

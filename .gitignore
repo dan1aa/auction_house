@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment variables (covers root, /api, and /web)
+.env
+.env.*
+!.env.example
+
+# Build & Framework outputs
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Prisma generated artifacts (if emitted locally)
+generated/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,962 @@
+[
+  {
+    "id": "renameColumn.Auction.categoryId",
+    "label": "Rename column \"Auction\".\"categoryId\" to \"category_id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "category_id",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"categoryId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "categoryId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"categoryId\" on \"Auction\""
+        }
+      },
+      {
+        "description": "ensure column \"category_id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "category_id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"category_id\" on \"Auction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"categoryId\" to \"category_id\"",
+        "sql": "ALTER TABLE \"public\".\"Auction\" RENAME COLUMN \"categoryId\" TO \"category_id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"category_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "category_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"category_id\" on \"Auction\""
+        }
+      },
+      {
+        "description": "verify column \"categoryId\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "categoryId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"categoryId\" on \"Auction\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.Auction.Auction_categoryId_fkey.rename",
+    "label": "Rename foreign key \"Auction_categoryId_fkey\" to \"Auction_category_id_fkey\" on \"Auction\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Auction_category_id_fkey",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Auction_categoryId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_categoryId_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Auction_categoryId_fkey\" on \"Auction\""
+        }
+      },
+      {
+        "description": "ensure constraint \"Auction_category_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_category_id_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Auction_category_id_fkey\" on \"Auction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"Auction_categoryId_fkey\" to \"Auction_category_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Auction\" RENAME CONSTRAINT \"Auction_categoryId_fkey\" TO \"Auction_category_id_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Auction_category_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_category_id_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Auction_category_id_fkey\" on \"Auction\""
+        }
+      },
+      {
+        "description": "verify constraint \"Auction_categoryId_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_categoryId_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Auction_categoryId_fkey\" on \"Auction\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.Auction.Auction_categoryId_idx_15c304f2.rename",
+    "label": "Rename index \"Auction_categoryId_idx_15c304f2\" to \"Auction_category_id_idx_da7213d4\" on \"Auction\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Auction_category_id_idx_da7213d4",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Auction_categoryId_idx_15c304f2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_categoryId_idx_15c304f2\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Auction_categoryId_idx_15c304f2\""
+        }
+      },
+      {
+        "description": "ensure index \"Auction_category_id_idx_da7213d4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_category_id_idx_da7213d4\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Auction_category_id_idx_da7213d4\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"Auction_categoryId_idx_15c304f2\" to \"Auction_category_id_idx_da7213d4\"",
+        "sql": "ALTER INDEX \"public\".\"Auction_categoryId_idx_15c304f2\" RENAME TO \"Auction_category_id_idx_da7213d4\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Auction_category_id_idx_da7213d4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_category_id_idx_da7213d4\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Auction_category_id_idx_da7213d4\""
+        }
+      },
+      {
+        "description": "verify index \"Auction_categoryId_idx_15c304f2\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_categoryId_idx_15c304f2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Auction_categoryId_idx_15c304f2\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.Auction.sellerId",
+    "label": "Rename column \"Auction\".\"sellerId\" to \"seller_id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "seller_id",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"sellerId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "sellerId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"sellerId\" on \"Auction\""
+        }
+      },
+      {
+        "description": "ensure column \"seller_id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "seller_id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"seller_id\" on \"Auction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"sellerId\" to \"seller_id\"",
+        "sql": "ALTER TABLE \"public\".\"Auction\" RENAME COLUMN \"sellerId\" TO \"seller_id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"seller_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "seller_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"seller_id\" on \"Auction\""
+        }
+      },
+      {
+        "description": "verify column \"sellerId\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "sellerId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"sellerId\" on \"Auction\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.Auction.Auction_sellerId_fkey.rename",
+    "label": "Rename foreign key \"Auction_sellerId_fkey\" to \"Auction_seller_id_fkey\" on \"Auction\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Auction_seller_id_fkey",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Auction_sellerId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_sellerId_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Auction_sellerId_fkey\" on \"Auction\""
+        }
+      },
+      {
+        "description": "ensure constraint \"Auction_seller_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_seller_id_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Auction_seller_id_fkey\" on \"Auction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"Auction_sellerId_fkey\" to \"Auction_seller_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Auction\" RENAME CONSTRAINT \"Auction_sellerId_fkey\" TO \"Auction_seller_id_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Auction_seller_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_seller_id_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Auction_seller_id_fkey\" on \"Auction\""
+        }
+      },
+      {
+        "description": "verify constraint \"Auction_sellerId_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_sellerId_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Auction_sellerId_fkey\" on \"Auction\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.Auction.Auction_sellerId_idx_d71255f2.rename",
+    "label": "Rename index \"Auction_sellerId_idx_d71255f2\" to \"Auction_seller_id_idx_de05cd59\" on \"Auction\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Auction_seller_id_idx_de05cd59",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Auction_sellerId_idx_d71255f2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_sellerId_idx_d71255f2\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Auction_sellerId_idx_d71255f2\""
+        }
+      },
+      {
+        "description": "ensure index \"Auction_seller_id_idx_de05cd59\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_seller_id_idx_de05cd59\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Auction_seller_id_idx_de05cd59\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"Auction_sellerId_idx_d71255f2\" to \"Auction_seller_id_idx_de05cd59\"",
+        "sql": "ALTER INDEX \"public\".\"Auction_sellerId_idx_d71255f2\" RENAME TO \"Auction_seller_id_idx_de05cd59\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Auction_seller_id_idx_de05cd59\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_seller_id_idx_de05cd59\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Auction_seller_id_idx_de05cd59\""
+        }
+      },
+      {
+        "description": "verify index \"Auction_sellerId_idx_d71255f2\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_sellerId_idx_d71255f2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Auction_sellerId_idx_d71255f2\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.Auction.winnerId",
+    "label": "Rename column \"Auction\".\"winnerId\" to \"winner_id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "winner_id",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"winnerId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "winnerId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"winnerId\" on \"Auction\""
+        }
+      },
+      {
+        "description": "ensure column \"winner_id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "winner_id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"winner_id\" on \"Auction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"winnerId\" to \"winner_id\"",
+        "sql": "ALTER TABLE \"public\".\"Auction\" RENAME COLUMN \"winnerId\" TO \"winner_id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"winner_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "winner_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"winner_id\" on \"Auction\""
+        }
+      },
+      {
+        "description": "verify column \"winnerId\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Auction",
+          "winnerId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"winnerId\" on \"Auction\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.Auction.Auction_winnerId_fkey.rename",
+    "label": "Rename foreign key \"Auction_winnerId_fkey\" to \"Auction_winner_id_fkey\" on \"Auction\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Auction_winner_id_fkey",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Auction_winnerId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_winnerId_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Auction_winnerId_fkey\" on \"Auction\""
+        }
+      },
+      {
+        "description": "ensure constraint \"Auction_winner_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_winner_id_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Auction_winner_id_fkey\" on \"Auction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"Auction_winnerId_fkey\" to \"Auction_winner_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Auction\" RENAME CONSTRAINT \"Auction_winnerId_fkey\" TO \"Auction_winner_id_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Auction_winner_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_winner_id_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Auction_winner_id_fkey\" on \"Auction\""
+        }
+      },
+      {
+        "description": "verify constraint \"Auction_winnerId_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Auction_winnerId_fkey",
+          "public",
+          "\"public\".\"Auction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Auction_winnerId_fkey\" on \"Auction\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.Auction.Auction_winnerId_idx_5f7e5024.rename",
+    "label": "Rename index \"Auction_winnerId_idx_5f7e5024\" to \"Auction_winner_id_idx_83932c82\" on \"Auction\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Auction_winner_id_idx_83932c82",
+        "table": "Auction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Auction_winnerId_idx_5f7e5024\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_winnerId_idx_5f7e5024\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Auction_winnerId_idx_5f7e5024\""
+        }
+      },
+      {
+        "description": "ensure index \"Auction_winner_id_idx_83932c82\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_winner_id_idx_83932c82\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Auction_winner_id_idx_83932c82\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"Auction_winnerId_idx_5f7e5024\" to \"Auction_winner_id_idx_83932c82\"",
+        "sql": "ALTER INDEX \"public\".\"Auction_winnerId_idx_5f7e5024\" RENAME TO \"Auction_winner_id_idx_83932c82\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Auction_winner_id_idx_83932c82\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_winner_id_idx_83932c82\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Auction_winner_id_idx_83932c82\""
+        }
+      },
+      {
+        "description": "verify index \"Auction_winnerId_idx_5f7e5024\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Auction_winnerId_idx_5f7e5024\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Auction_winnerId_idx_5f7e5024\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Bid",
+    "label": "Create table \"Bid\"",
+    "summary": "Creates table \"Bid\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Bid"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Bid\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Bid\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Bid\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Bid\"",
+        "sql": "CREATE TABLE \"public\".\"Bid\" (\n  \"amount\" int4 NOT NULL,\n  \"auction_id\" int4 NOT NULL,\n  \"bidder_id\" int4 NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Bid\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Bid\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Bid\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.Bid.Bid_auction_id_amount_key",
+    "label": "Add unique constraint on \"Bid\" (auction_id, amount)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Bid_auction_id_amount_key",
+        "table": "Bid"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Bid_auction_id_amount_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Bid_auction_id_amount_key",
+          "public",
+          "\"public\".\"Bid\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Bid_auction_id_amount_key\" on \"Bid\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Bid_auction_id_amount_key\"",
+        "sql": "ALTER TABLE \"public\".\"Bid\" ADD CONSTRAINT \"Bid_auction_id_amount_key\" UNIQUE (\"auction_id\", \"amount\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Bid_auction_id_amount_key\" exists on (auction_id, amount)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Bid_auction_id_amount_key",
+          "public",
+          "\"public\".\"Bid\"",
+          "u",
+          "[\"auction_id\",\"amount\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Bid.Bid_auction_id_idx_0e431f7e",
+    "label": "Create index \"Bid_auction_id_idx_0e431f7e\" on \"Bid\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Bid_auction_id_idx_0e431f7e",
+        "table": "Bid"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Bid_auction_id_idx_0e431f7e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Bid_auction_id_idx_0e431f7e\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Bid_auction_id_idx_0e431f7e\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Bid_auction_id_idx_0e431f7e\"",
+        "sql": "CREATE INDEX \"Bid_auction_id_idx_0e431f7e\" ON \"public\".\"Bid\" (\"auction_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Bid_auction_id_idx_0e431f7e\" exists on \"Bid\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Bid_auction_id_idx_0e431f7e\"",
+          "i",
+          "I",
+          "\"public\".\"Bid\"",
+          "btree",
+          "[\"auction_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Bid.Bid_bidder_id_idx_268bba30",
+    "label": "Create index \"Bid_bidder_id_idx_268bba30\" on \"Bid\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Bid_bidder_id_idx_268bba30",
+        "table": "Bid"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Bid_bidder_id_idx_268bba30\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Bid_bidder_id_idx_268bba30\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Bid_bidder_id_idx_268bba30\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Bid_bidder_id_idx_268bba30\"",
+        "sql": "CREATE INDEX \"Bid_bidder_id_idx_268bba30\" ON \"public\".\"Bid\" (\"bidder_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Bid_bidder_id_idx_268bba30\" exists on \"Bid\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Bid_bidder_id_idx_268bba30\"",
+          "i",
+          "I",
+          "\"public\".\"Bid\"",
+          "btree",
+          "[\"bidder_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Bid.Bid_auction_id_fkey",
+    "label": "Add foreign key \"Bid_auction_id_fkey\" on \"Bid\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Bid_auction_id_fkey",
+        "table": "Bid"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Bid_auction_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Bid_auction_id_fkey",
+          "public",
+          "\"public\".\"Bid\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Bid_auction_id_fkey\" on \"Bid\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Bid_auction_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Bid\"\nADD CONSTRAINT \"Bid_auction_id_fkey\"\nFOREIGN KEY (\"auction_id\")\nREFERENCES \"public\".\"Auction\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Bid_auction_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Bid_auction_id_fkey",
+          "public",
+          "\"public\".\"Bid\"",
+          "f",
+          "[\"auction_id\"]",
+          "\"public\".\"Auction\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Bid.Bid_bidder_id_fkey",
+    "label": "Add foreign key \"Bid_bidder_id_fkey\" on \"Bid\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Bid_bidder_id_fkey",
+        "table": "Bid"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Bid_bidder_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Bid_bidder_id_fkey",
+          "public",
+          "\"public\".\"Bid\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Bid_bidder_id_fkey\" on \"Bid\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Bid_bidder_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Bid\"\nADD CONSTRAINT \"Bid_bidder_id_fkey\"\nFOREIGN KEY (\"bidder_id\")\nREFERENCES \"public\".\"User\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Bid_bidder_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Bid_bidder_id_fkey",
+          "public",
+          "\"public\".\"Bid\"",
+          "f",
+          "[\"bidder_id\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
